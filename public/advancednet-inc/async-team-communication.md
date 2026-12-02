@@ -5,8 +5,8 @@ tags:
   - Chatwork
   - チーム開発
 private: false
-updated_at: ''
-id: null
+updated_at: '2026-12-02T10:49:22+09:00'
+id: b4d9f42963e3dfa2388e
 organization_url_name: advancednet-inc
 slide: false
 ignorePublish: false
