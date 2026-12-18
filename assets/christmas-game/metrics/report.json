@@ -1,0 +1,160 @@
+{
+  "start": "2026-12-18T23:46:29+09:00",
+  "end": "2026-12-19T00:04:35+09:00",
+  "elapsed_seconds": 1086.3,
+  "parent_previous_token_sample": "2026-12-18T14:46:23.074Z",
+  "messages": [
+    "2026-12-18T23:46:46+09:00",
+    "2026-12-18T23:48:35+09:00"
+  ],
+  "agents": [
+    {
+      "task": "director",
+      "model": "gpt-6.3-astra",
+      "start": "2026-12-18T23:46:29+09:00",
+      "end": "2026-12-19T00:04:35+09:00",
+      "seconds": 1086.3,
+      "last_token_sample": "2026-12-19T00:04:28+09:00",
+      "input_tokens": 10201384,
+      "cached_input_tokens": 10106407,
+      "output_tokens": 35342,
+      "reasoning_output_tokens": 2401,
+      "total_tokens": 10236726,
+      "estimated_credits": 155.40147,
+      "cached_percent": 99.07
+    },
+    {
+      "task": "village",
+      "model": "gpt-6.2-sol",
+      "start": "2026-12-18T23:46:42+09:00",
+      "end": "2026-12-18T23:58:18+09:00",
+      "seconds": 695.5,
+      "last_token_sample": "2026-12-18T23:58:18+09:00",
+      "input_tokens": 1317956,
+      "cached_input_tokens": 1257589,
+      "output_tokens": 32543,
+      "reasoning_output_tokens": 5105,
+      "total_tokens": 1350499,
+      "estimated_credits": 14.29807,
+      "cached_percent": 95.42
+    },
+    {
+      "task": "sleigh",
+      "model": "gpt-6.2-sol",
+      "start": "2026-12-18T23:46:55+09:00",
+      "end": "2026-12-18T23:53:58+09:00",
+      "seconds": 423.4,
+      "last_token_sample": "2026-12-18T23:53:58+09:00",
+      "input_tokens": 659492,
+      "cached_input_tokens": 626087,
+      "output_tokens": 19377,
+      "reasoning_output_tokens": 2703,
+      "total_tokens": 678869,
+      "estimated_credits": 8.07972,
+      "cached_percent": 94.93
+    },
+    {
+      "task": "soundscape",
+      "model": "gpt-6.2-sol",
+      "start": "2026-12-18T23:47:01+09:00",
+      "end": "2026-12-18T23:50:36+09:00",
+      "seconds": 214.6,
+      "last_token_sample": "2026-12-18T23:50:36+09:00",
+      "input_tokens": 608658,
+      "cached_input_tokens": 592935,
+      "output_tokens": 8944,
+      "reasoning_output_tokens": 1116,
+      "total_tokens": 617602,
+      "estimated_credits": 4.50449,
+      "cached_percent": 97.42
+    },
+    {
+      "task": "playreview",
+      "model": "gpt-6.1-terra",
+      "start": "2026-12-18T23:54:04+09:00",
+      "end": "2026-12-18T23:54:22+09:00",
+      "seconds": 17.5,
+      "last_token_sample": "2026-12-18T23:54:22+09:00",
+      "input_tokens": 105569,
+      "cached_input_tokens": 98049,
+      "output_tokens": 603,
+      "reasoning_output_tokens": 30,
+      "total_tokens": 106172,
+      "estimated_credits": 0.38594,
+      "cached_percent": 92.88
+    }
+  ],
+  "models": {
+    "gpt-6.3-astra": {
+      "input_tokens": 10201384,
+      "cached_input_tokens": 10106407,
+      "output_tokens": 35342,
+      "reasoning_output_tokens": 2401,
+      "total_tokens": 10236726,
+      "estimated_credits": 155.40147,
+      "cached_percent": 99.07
+    },
+    "gpt-6.2-sol": {
+      "input_tokens": 2586106,
+      "cached_input_tokens": 2476611,
+      "output_tokens": 60864,
+      "reasoning_output_tokens": 8924,
+      "total_tokens": 2646970,
+      "estimated_credits": 26.88228,
+      "cached_percent": 95.77
+    },
+    "gpt-6.1-terra": {
+      "input_tokens": 105569,
+      "cached_input_tokens": 98049,
+      "output_tokens": 603,
+      "reasoning_output_tokens": 30,
+      "total_tokens": 106172,
+      "estimated_credits": 0.38594,
+      "cached_percent": 92.88
+    }
+  },
+  "total": {
+    "input_tokens": 12893059,
+    "cached_input_tokens": 12681067,
+    "output_tokens": 96809,
+    "reasoning_output_tokens": 11355,
+    "total_tokens": 12989868,
+    "estimated_credits": 182.66968,
+    "cached_percent": 98.36
+  },
+  "lines": {
+    "index.html": 111,
+    "src/effects.ts": 221,
+    "src/main.ts": 537,
+    "src/music.ts": 436,
+    "src/night.ts": 104,
+    "src/radar.ts": 69,
+    "src/route.ts": 142,
+    "src/sleigh.ts": 1157,
+    "src/style.css": 642,
+    "src/village-landmarks.ts": 201,
+    "src/village-meshes.ts": 269,
+    "src/village-train.ts": 248,
+    "src/village.ts": 975
+  },
+  "source_lines": 5112,
+  "dist_bytes": 672360,
+  "gzip_bytes": 182495,
+  "credits_per_million": {
+    "gpt-6.3-astra": [
+      200,
+      10,
+      1000
+    ],
+    "gpt-6.2-sol": [
+      50,
+      2.5,
+      250
+    ],
+    "gpt-6.1-terra": [
+      25,
+      1.25,
+      125
+    ]
+  }
+}

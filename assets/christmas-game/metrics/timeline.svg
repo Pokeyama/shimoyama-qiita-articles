@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 388">
+<rect width="1080" height="388" rx="18" fill="#101e40"/>
+<g fill="#f9e7b8" font-family="sans-serif" font-size="17">
+<path d="M246.0 60v294" stroke="#3a4869"/><text x="246.0" y="42" text-anchor="middle">0m</text>
+<path d="M326.6 60v294" stroke="#3a4869"/><text x="326.6" y="42" text-anchor="middle">2m</text>
+<path d="M407.3 60v294" stroke="#3a4869"/><text x="407.3" y="42" text-anchor="middle">4m</text>
+<path d="M487.9 60v294" stroke="#3a4869"/><text x="487.9" y="42" text-anchor="middle">6m</text>
+<path d="M568.6 60v294" stroke="#3a4869"/><text x="568.6" y="42" text-anchor="middle">8m</text>
+<path d="M649.2 60v294" stroke="#3a4869"/><text x="649.2" y="42" text-anchor="middle">10m</text>
+<path d="M729.9 60v294" stroke="#3a4869"/><text x="729.9" y="42" text-anchor="middle">12m</text>
+<path d="M810.5 60v294" stroke="#3a4869"/><text x="810.5" y="42" text-anchor="middle">14m</text>
+<path d="M891.1 60v294" stroke="#3a4869"/><text x="891.1" y="42" text-anchor="middle">16m</text>
+<path d="M971.8 60v294" stroke="#3a4869"/><text x="971.8" y="42" text-anchor="middle">18m</text>
+<text x="26" y="92">director / 6.3-astra</text><rect x="246.00" y="73" width="730.02" height="28" rx="5" fill="#ffca70"/><text x="986.02" y="92">18:06</text>
+<text x="26" y="149">village / 6.2-sol</text><rect x="254.36" y="130" width="467.39" height="28" rx="5" fill="#92dcf3"/><text x="731.75" y="149">11:36</text>
+<text x="26" y="206">sleigh / 6.2-sol</text><rect x="263.09" y="187" width="284.53" height="28" rx="5" fill="#92dcf3"/><text x="557.63" y="206">7:03</text>
+<text x="26" y="263">soundscape / 6.2-sol</text><rect x="267.12" y="244" width="144.22" height="28" rx="5" fill="#92dcf3"/><text x="421.34" y="263">3:35</text>
+<text x="26" y="320">playreview / 6.1-terra</text><rect x="551.39" y="301" width="11.76" height="28" rx="5" fill="#fd8593"/><text x="573.15" y="320">0:18</text>
+</g></svg>
