@@ -5,8 +5,8 @@ tags:
   - three.js
   - ゲーム制作
 private: true
-updated_at: ''
-id: null
+updated_at: '2026-12-19T00:07:25+09:00'
+id: cf795f67d7d4879bbf72
 organization_url_name: null
 slide: false
 ignorePublish: false
