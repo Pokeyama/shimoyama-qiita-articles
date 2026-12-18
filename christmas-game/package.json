@@ -1,0 +1,22 @@
+{
+  "name": "santas-last-flight",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build --base=./",
+    "preview": "vite preview",
+    "check": "node checks.mjs",
+    "test": "node --experimental-strip-types --test route.test.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.187.0",
+    "playwright-core": "1.66.1",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  }
+}

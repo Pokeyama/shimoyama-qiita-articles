@@ -1,0 +1,57 @@
+name: Christmas game
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'christmas-game/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: christmas-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: christmas-game/package-lock.json
+      - run: npm ci
+        working-directory: christmas-game
+      - run: npm test
+        working-directory: christmas-game
+      - run: npm run build
+        working-directory: christmas-game
+      - run: |
+          mkdir -p _site/christmas-game
+          cp -R christmas-game/dist/. _site/christmas-game/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}christmas-game/
+    steps:
+      - uses: actions/configure-pages@v5
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"
+    />
+    <meta name="theme-color" content="#111d40" />
+    <meta name="description" content="星空の下、ソリで雪の街へ。3分で何軒にプレゼントを届けられる？" />
+    <title>Santa’s Last Flight | 聖夜の配達</title>
+    <link rel="icon" href="./star.svg" />
+  </head>
+  <body data-state="title">
+    <canvas id="world" aria-label="雪の街を飛ぶサンタのソリ"></canvas>
+    <div class="shade"></div>
+    <svg style="display: none" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="gift" viewBox="0 0 24 24">
+        <path d="M3 11h18V7H3zM5 11v10h14V11M12 7v14M12 7C12 -1 2 2 7 6L12 7C12 -1 22 2 17 6Z" />
+      </symbol>
+      <symbol id="star" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M12 0Q13 11 24 12Q13 13 12 24Q11 13 0 12Q11 11 12 0"
+        />
+      </symbol>
+      <symbol id="speaker" viewBox="0 0 24 24">
+        <path d="M3 10v4h4l5 5V5L7 10ZM16 9q3 3 0 6M19 6q6 6 0 12" />
+      </symbol>
+      <symbol id="silent" viewBox="0 0 24 24">
+        <path d="M3 10v4h4l5 5V5L7 10ZM16 10l5 5m0-5-5 5" />
+      </symbol>
+    </svg>
+    <nav>
+      <button id="music" class="circle" aria-label="サウンド切替">
+        <svg><use href="#speaker" /></svg></button
+      ><button id="pause" class="circle" aria-label="一時停止">
+        <svg><path d="M8 6v12m8-12v12" stroke-width="3" /></svg>
+      </button>
+    </nav>
+    <main>
+      <section id="cover">
+        <div class="kicker"><i></i> CHRISTMAS EVE <i></i></div>
+        <h1>Santa’s<br /><em>Last Flight</em></h1>
+        <div class="subtitle">サンタクロース最後の配達</div>
+        <p>夜明けまで、あと3分。<br />雪の街にプレゼントを届けよう。</p>
+        <button class="primary" id="start">
+          <svg><use href="#gift" /></svg>配達をはじめる <span>›</span>
+        </button>
+        <button class="link" id="help"><b>?</b>遊び方</button>
+      </section>
+    </main>
+    <div id="flight">
+      <div id="scoreboard">
+        <small>SCORE</small><strong id="score">0</strong>
+        <div>
+          <svg><use href="#gift" /></svg><span id="count">0</span> 軒
+        </div>
+      </div>
+      <div id="clock">3:00</div>
+      <canvas id="radar" aria-label="進行方向の地図、金色の点は未配達の家"></canvas>
+      <div id="reticle"></div>
+      <div id="call"></div>
+      <div id="feedback"></div>
+      <div id="combo"></div>
+      <div id="hint"></div>
+      <div id="charge">
+        <small>BOOST</small>
+        <div><i></i></div>
+      </div>
+      <div class="touch" id="stick"><i></i></div>
+      <button class="touch" id="boost" aria-label="ブースト">»</button>
+      <button class="touch" id="fire" aria-label="プレゼント投下">
+        <svg><use href="#gift" /></svg>
+      </button>
+    </div>
+    <div id="celebrate">Merry Christmas!</div>
+    <div id="modal">
+      <section id="manual" class="paper">
+        <div class="kicker"><i></i> HOW TO PLAY <i></i></div>
+        <h2>遊び方</h2>
+        <p>
+          金色の光が立つ煙突に近づこう。<br />マークが緑に変わったらプレゼントを投下！<br />長押しで自動投下、連続成功でコンボ。<br />低く飛んで煙突の真上を狙うと高得点。
+        </p>
+        <dl id="commands"></dl>
+        <p>
+          光のリングで加速＆ゲージ回復。<br />紫のリングなら周りの家にも一斉配達！<br />屋根すれすれの飛行でボーナス。
+        </p>
+        <button class="primary" id="close">戻る</button>
+      </section>
+      <section id="paused" class="paper">
+        <h2>配達を一時停止中</h2>
+        <button class="primary" id="resume">つづける</button
+        ><button class="link" id="retry">最初から</button
+        ><button class="link home">タイトルに戻る</button>
+      </section>
+      <section id="result" class="paper">
+        <div class="kicker"><i></i> FLIGHT REPORT <i></i></div>
+        <h2 id="rank"></h2>
+        <strong id="total"></strong><small id="best"></small>
+        <div id="stats"></div>
+        <button id="again" class="primary">もう一度飛ぶ</button>
+        <button id="share" class="link">結果をシェア</button
+        ><button class="link home">タイトルに戻る</button>
+      </section>
+    </div>
+    <div id="loading"><span>✦</span>雪の街を準備中…</div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
