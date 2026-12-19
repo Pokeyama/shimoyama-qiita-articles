@@ -4,7 +4,7 @@ tags:
   - codex
   - three.js
 private: true
-updated_at: '2026-12-20T00:47:05+09:00'
+updated_at: '2026-12-20T02:43:13+09:00'
 id: cf795f67d7d4879bbf72
 organization_url_name: null
 slide: false
