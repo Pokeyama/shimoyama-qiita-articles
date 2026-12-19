@@ -5,7 +5,7 @@ tags:
   - three.js
   - ゲーム制作
 private: true
-updated_at: '2026-12-19T00:07:25+09:00'
+updated_at: '2026-12-19T00:09:11+09:00'
 id: cf795f67d7d4879bbf72
 organization_url_name: null
 slide: false
@@ -26,7 +26,7 @@ agreed_posting_campaign_term: false
 
 https://qiita.com/advent-calendar/2026/advancednet
 
-# 完成したゲーム
+# 1回目にできたゲーム
 
 Santa’s Last Flightという、サンタのソリで雪の街を飛び回るブラウザゲームです。
 3分で何軒にプレゼントを配れるか、というスコアアタックで、GitHub Pagesで遊べます。
@@ -57,7 +57,7 @@ https://github.com/Pokeyama/shimoyama-qiita-articles/tree/main/christmas-game
 作り始める前に言ったのは、細かい調整は自分でやらないことと、時間や使用量を後から確認できるように記録しておくことです。
 どのモデルをどのサブエージェントに使うかもAstraに任せました。
 
-開始後に自分がチャットでやりとりしたのは、公開先とGitHubの認証の2件です。
+1回目の開発中に自分がチャットでやりとりしたのは、公開先とGitHubの認証の2件です。
 
 # 作業の分担
 
@@ -116,7 +116,7 @@ await page.waitForSelector('body[data-state=finish]', {state: 'attached', timeou
 
 ![配達終了後の花火](https://raw.githubusercontent.com/Pokeyama/shimoyama-qiita-articles/e79d2a79fca40d49d9a126c0fb9d7c0f10a3acf5/assets/christmas-game/screenshots/round-fireworks.png)
 
-# 時間とトークン数
+# 1回目の時間とトークン数
 
 Apple M5のMacでヘッドレスのChromeを使い、1440×900でプレイ中の`requestAnimationFrame`の回数を数えると、179.99秒で10,793回（平均59.96FPS）でした。
 スマホの確認はChromeで画面サイズとタッチ操作をエミュレートしたところまでです。
@@ -151,7 +151,121 @@ https://help.openai.com/en/articles/12642688-chatgpt-rate-card-for-plus-pro-and-
 
 https://github.com/Pokeyama/shimoyama-qiita-articles/blob/main/assets/christmas-game/metrics/report.json
 
+# 2回目はローカルのBlenderを使ってもらう
+
+20分そこらでここまでできたのはすごいんですが、肝心のグラフィックが。。。
+
+自分のMacにBlenderが入っているので、以下のようにお願いしてみました（抜粋）。
+
+> ローカルのblender使っていいからここからモデルとか街とかグラフィックのブラッシュアップできる？
+>
+> 目標は原神のグラフィックレベル
+
+## サンタとトナカイの比較
+
+サンタとトナカイを並べてみましょう。
+左が1回目で、右がBlenderを使った2回目です。
+比較用にそれぞれのゲームからソリを読み込んで、カメラと照明を揃えて撮ってもらいました。
+
+![上からサンタ、トナカイ、ソリ全体。左が1回目、右がBlenderを使った2回目](https://raw.githubusercontent.com/Pokeyama/shimoyama-qiita-articles/a3dfffdc3d903d01729075d345892dc63656a58c/assets/christmas-game/article/sleigh-v1-v2.png)
+
+めっちゃ変わってる。
+
+1回目のサンタの顔の一部を抜粋するとこんな感じです。
+
+```ts
+face.oval([0, 0.09, 0.015], [0.244, 0.251, 0.226], 0xf2b18c)
+face.oval([0, 0.05, 0.115], [0.247, 0.213, 0.145], ivory)
+face.oval([0, -0.098, -0.151], [0.207, 0.241, 0.147], ivory, [-0.21, 0, 0])
+```
+
+`oval`の中でThree.jsの`SphereGeometry`を引き伸ばしたり回転させたりしています。
+
+2回目はAstraがPythonでスクリプトを書いて、ローカルのBlenderで実行していました。
+サンタとソリとトナカイをまとめて`hero.glb`に出力して、Three.js側で読み込んでいます。
+
+ちなみにこのファイルに入っているトナカイは1頭です。
+ゲーム側でもう1頭分コピーして、片方だけ鼻を赤く光らせていました。
+
+今回はサブエージェントにもAstraを3体使って、サンタ一式、家と木、城や山をそれぞれ担当しています。
+1回目にサンタを作ったのはSolなので、どこまでがBlenderのおかげかはわかりません。
+
+## 街の比較
+
+どちらも残り2分51秒で同じ線路の上を飛んでいるスクショがあったので貼っておきます。
+
+1回目
+
+![1回目の残り2分51秒。線路の向こうに雪山が見える](https://raw.githubusercontent.com/Pokeyama/shimoyama-qiita-articles/e79d2a79fca40d49d9a126c0fb9d7c0f10a3acf5/assets/christmas-game/screenshots/round-village.png)
+
+2回目
+
+![2回目の残り2分51秒。同じ線路の向こうに雪をかぶった木が並んでいる](https://raw.githubusercontent.com/Pokeyama/shimoyama-qiita-articles/a3dfffdc3d903d01729075d345892dc63656a58c/assets/christmas-game/polish/screenshots/round-village.png)
+
+家の形も変わってますが、配達先200軒の煙突の座標はそのままです。
+
+どうやって位置を合わせているのか見てみたら、煙突の位置を決める直前に以下の処理が入っていました。
+
+```ts
+for (let i = 0; i < (detail ? 18 : 12); i++) random()
+```
+
+乱数を12回か18回生成して捨ててる。
+
+1回目は壁や屋根の色、窓の色、木の枠の有無をランダムで決めています。
+そのあと同じ乱数生成器で煙突の位置を決めていました。
+乱数のシード値は両方とも`67435`で固定です。
+
+家のモデルを差し替える際に色を決める処理を消すと、同じシード値でも煙突の位置を決めるときに取れる乱数が変わってしまいます。
+なので元々呼んでいた分だけ先に`random()`を呼んでいるみたいです。
+
+# 3回目はキャラ選択
+
+ここまでできるならもうちょっと欲張ってみます。
+2回目の状態を保存してもらって、以下のお願いをしました。
+
+> 目標は原神のようなイケメンキャラと美少女キャラでのキャラ選択できるようにして
+> トナカイもそれにあわせてブラッシュアップ
+> 朝までかかってもいいから遠慮なくやって
+
+今回もサブエージェントはAstraが3体です。
+1体がトナカイを作っている間に、残りの2体でキャラを作っていきます。
+顔と髪を作る担当と、体と衣装を作る担当に分かれていました。
+
+できたゲームのタイトル画面です。
+
+![3回目のタイトル画面。ルミアとカイルの2人から選べる](https://raw.githubusercontent.com/Pokeyama/shimoyama-qiita-articles/a3dfffdc3d903d01729075d345892dc63656a58c/assets/christmas-game/finale/screenshots/final-pc-cover.jpg)
+
+ソリやトナカイの装飾もルミアを選ぶと赤、カイルを選ぶと青になります。
+
+最後にAstraがBlenderで集合写真も撮ってくれました。
+
+![Blenderで撮ったルミア、カイルとトナカイの集合写真](https://raw.githubusercontent.com/Pokeyama/shimoyama-qiita-articles/a3dfffdc3d903d01729075d345892dc63656a58c/assets/christmas-game/finale/screenshots/company.png)
+
+**最後のはひどいですねｗ**
+
+まあこれもAstraのポン出しの現実ということでそのまま載せておきます。
+ポン出しと言っても、Astra自身はスクショを撮って何度も修正しています。
+2回目も3回目も自分が最初にお願いしてから、完成するまでに追加で指示した回数は0回です。
+
+# 3回分でどれくらい使ったか
+
+2回目と3回目も同じようにログを取ってもらっていたので集計してみました。
+時間は各回の経過時間で、2回目と3回目は比較用の画像や動画を作っていた時間も含みます。
+
+| 作ったもの | 時間 | トークン数（入力＋出力） | 推定クレジット |
+| --- | ---: | ---: | ---: |
+| 1回目のゲーム | 18分6.3秒 | 12,989,868 | 182.67 |
+| 2回目のサンタと街 | 25分33.3秒 | 29,953,962 | 525.36 |
+| 3回目のキャラ選択とトナカイ | 21分46.1秒 | 34,842,706 | 557.25 |
+| 合計 | 1時間5分25.7秒 | 77,786,536 | 1,265.28 |
+
+3回目だけで1回目の倍以上トークンを使ってました。
+3回分の集計元と比較画像の撮影方法は以下に置いておきます。
+
+https://github.com/Pokeyama/shimoyama-qiita-articles/blob/main/assets/christmas-game/article/SOURCES.md
+
 # まとめ
 
-サンタがプレゼントを投げるゲームを頼んだら、ソリが見切れたところの調整や、3分待って花火が上がるところの確認までやってくれました。
-ゲームづくりに半日使っていいとは言いましたが、自分がやったのは案を選ぶところと公開まわりだけでした。
+20分そこらでゲームができたのもすごいんですが、個人的には1回目と2回目のサンタの違いにびっくりしました。
+で、もうちょっと欲を出してイケメンと美少女を作ってもらった結果、サンタがいなくなりました。
