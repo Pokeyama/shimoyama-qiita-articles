@@ -1,0 +1,50 @@
+{
+  "blender": "4.5.12 LTS",
+  "assets": {
+    "airmail": {
+      "blend_bytes": 942583,
+      "mesh_objects": 6,
+      "glb_meshes": 6,
+      "glb_triangles": 56166,
+      "glb_bytes": 1355204,
+      "gzip_bytes": 696868,
+      "glb_sha256": "8efbde33beb02ea2bbe7a497333685e63bc93958adecb857420ba0f0ac9654f6"
+    },
+    "citadel": {
+      "blend_bytes": 5106929,
+      "mesh_objects": 8,
+      "glb_meshes": 8,
+      "glb_triangles": 197952,
+      "glb_bytes": 4452568,
+      "gzip_bytes": 2341567,
+      "glb_sha256": "af23762e7d84ff94c8ceb2bb1f49fa7bf9b8bad5e17fb74c99675ebe04206921"
+    },
+    "courier": {
+      "blend_bytes": 164338,
+      "mesh_objects": 6,
+      "glb_meshes": 6,
+      "glb_triangles": 5784,
+      "glb_bytes": 150576,
+      "gzip_bytes": 49877,
+      "glb_sha256": "e40c3fe6ffdb665ecd6f9743bed6ff3683a986998098b710ff5ddf5dc6d67175"
+    },
+    "hamlet": {
+      "blend_bytes": 848955,
+      "mesh_objects": 27,
+      "glb_meshes": 27,
+      "glb_triangles": 56749,
+      "glb_bytes": 3174188,
+      "gzip_bytes": 791478,
+      "glb_sha256": "58eced52931339a23c19b8e312b3cf22930dd1767fa52322a5c24fc40578d3c5"
+    },
+    "hero": {
+      "blend_bytes": 1305270,
+      "mesh_objects": 36,
+      "glb_meshes": 20,
+      "glb_triangles": 81972,
+      "glb_bytes": 2035508,
+      "gzip_bytes": 1038722,
+      "glb_sha256": "f421b13d74a228abda6c47f7301cc6555b60e8b0413fcbbd973a9a3b5452a704"
+    }
+  }
+}

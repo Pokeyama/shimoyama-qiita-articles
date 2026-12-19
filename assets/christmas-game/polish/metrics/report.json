@@ -1,0 +1,144 @@
+{
+  "start": "2026-12-19T00:12:28+09:00",
+  "end": "2026-12-19T00:38:01+09:00",
+  "elapsed_seconds": 1533.3,
+  "parent_previous_token_sample": "2026-12-18T15:12:21.057Z",
+  "messages": [],
+  "agents": [
+    {
+      "task": "director",
+      "model": "gpt-6.3-astra",
+      "start": "2026-12-19T00:12:28+09:00",
+      "end": "2026-12-19T00:38:01+09:00",
+      "seconds": 1533.3,
+      "last_token_sample": "2026-12-19T00:37:58+09:00",
+      "input_tokens": 16986163,
+      "cached_input_tokens": 16783275,
+      "output_tokens": 49530,
+      "reasoning_output_tokens": 5341,
+      "total_tokens": 17035693,
+      "estimated_credits": 257.94035,
+      "cached_percent": 98.81
+    },
+    {
+      "task": "sculpt",
+      "model": "gpt-6.3-astra",
+      "start": "2026-12-19T00:12:39+09:00",
+      "end": "2026-12-19T00:23:34+09:00",
+      "seconds": 655.1,
+      "last_token_sample": "2026-12-19T00:23:34+09:00",
+      "input_tokens": 3741835,
+      "cached_input_tokens": 3634578,
+      "output_tokens": 25562,
+      "reasoning_output_tokens": 1778,
+      "total_tokens": 3767397,
+      "estimated_credits": 83.35918,
+      "cached_percent": 97.13
+    },
+    {
+      "task": "hamlet",
+      "model": "gpt-6.3-astra",
+      "start": "2026-12-19T00:12:50+09:00",
+      "end": "2026-12-19T00:26:34+09:00",
+      "seconds": 823.7,
+      "last_token_sample": "2026-12-19T00:26:34+09:00",
+      "input_tokens": 5540426,
+      "cached_input_tokens": 5414104,
+      "output_tokens": 30097,
+      "reasoning_output_tokens": 4499,
+      "total_tokens": 5570523,
+      "estimated_credits": 109.50244,
+      "cached_percent": 97.72
+    },
+    {
+      "task": "citadel",
+      "model": "gpt-6.3-astra",
+      "start": "2026-12-19T00:13:03+09:00",
+      "end": "2026-12-19T00:24:03+09:00",
+      "seconds": 660.1,
+      "last_token_sample": "2026-12-19T00:24:03+09:00",
+      "input_tokens": 3556269,
+      "cached_input_tokens": 3477753,
+      "output_tokens": 24080,
+      "reasoning_output_tokens": 2872,
+      "total_tokens": 3580349,
+      "estimated_credits": 74.56073,
+      "cached_percent": 97.79
+    }
+  ],
+  "models": {
+    "gpt-6.3-astra": {
+      "input_tokens": 29824693,
+      "cached_input_tokens": 29309710,
+      "output_tokens": 129269,
+      "reasoning_output_tokens": 14490,
+      "total_tokens": 29953962,
+      "estimated_credits": 525.3627,
+      "cached_percent": 98.27
+    }
+  },
+  "total": {
+    "input_tokens": 29824693,
+    "cached_input_tokens": 29309710,
+    "output_tokens": 129269,
+    "reasoning_output_tokens": 14490,
+    "total_tokens": 29953962,
+    "estimated_credits": 525.3627,
+    "cached_percent": 98.27
+  },
+  "lines": {
+    "index.html": 167,
+    "src/citadel.ts": 147,
+    "src/effects.ts": 230,
+    "src/festival.ts": 175,
+    "src/finish.ts": 193,
+    "src/gallery.ts": 235,
+    "src/hamlet-festival.ts": 257,
+    "src/hamlet-snow.ts": 257,
+    "src/hamlet.ts": 179,
+    "src/main.ts": 618,
+    "src/model.ts": 18,
+    "src/music.ts": 436,
+    "src/night.ts": 157,
+    "src/ornaments.ts": 92,
+    "src/post.ts": 134,
+    "src/radar.ts": 69,
+    "src/rim.ts": 18,
+    "src/route.ts": 142,
+    "src/sleigh.ts": 286,
+    "src/studio.ts": 86,
+    "src/style.css": 864,
+    "src/village-landmarks.ts": 201,
+    "src/village-meshes.ts": 266,
+    "src/village-train.ts": 248,
+    "src/village.ts": 815,
+    "art/airmail.py": 131,
+    "art/audit.py": 33,
+    "art/citadel.py": 615,
+    "art/courier.py": 105,
+    "art/gilt.py": 114,
+    "art/hamlet.py": 533,
+    "art/hero.py": 680,
+    "art/pack.mjs": 12
+  },
+  "source_lines": 8513,
+  "dist_bytes": 5685123,
+  "gzip_bytes": 4864027,
+  "credits_per_million": {
+    "gpt-6.3-astra": [
+      200,
+      10,
+      1000
+    ],
+    "gpt-6.2-sol": [
+      50,
+      2.5,
+      250
+    ],
+    "gpt-6.1-terra": [
+      25,
+      1.25,
+      125
+    ]
+  }
+}
