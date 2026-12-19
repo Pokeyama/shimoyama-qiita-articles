@@ -219,6 +219,19 @@ for (let i = 0; i < (detail ? 18 : 12); i++) random()
 家のモデルを差し替える際に色を決める処理を消すと、同じシード値でも煙突の位置を決めるときに取れる乱数が変わってしまいます。
 なので元々呼んでいた分だけ先に`random()`を呼んでいるみたいです。
 
+## 背景の船とお城
+
+あと個人的にすごいなと思ったのが、背景にある船とお城です。
+2回目のゲームには鑑賞モードまでついていたので、そちらで撮ったスクショを貼っておきます。
+
+空飛ぶ郵便船
+
+![雪山の上を飛んでいるクジラの形をした郵便船](https://raw.githubusercontent.com/Pokeyama/shimoyama-qiita-articles/dcecbc231d717ebb6864c386b40b6e28f04d0848/assets/christmas-game/polish/screenshots/final-gallery4.jpg)
+
+星を抱く城
+
+![オーロラを背景に、てっぺんの星と窓が光っているお城](https://raw.githubusercontent.com/Pokeyama/shimoyama-qiita-articles/dcecbc231d717ebb6864c386b40b6e28f04d0848/assets/christmas-game/polish/screenshots/final-gallery3.jpg)
+
 # 3回目はキャラ選択
 
 ここまでできるならもうちょっと欲張ってみます。
